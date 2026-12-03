@@ -1,0 +1,99 @@
+# ===========================================================================
+# 本项目 .gitignore
+# 目标：只提交程序代码、文档、配置样例和小型参考数据；
+#       排除模型、语料库、浏览器配置、运行产出、截图/日志等大体积可再生文件。
+# 说明：若某目录被整体忽略后又想单独保留其中文件，
+#       需先取消父目录忽略，再用 ! 反选（参考下方 corpus 的写法）。
+# ===========================================================================
+
+# ===== 本地模型与第三方工具（约 10G，可重新下载）=====
+.ollama_models/
+.tools/
+.playwright-mcp/
+
+# ===== msq_auto 运行时数据 =====
+# 浏览器用户配置（938M，含登录 Cookie/本地存储），绝不能入库
+msq_auto/msq_profile/
+
+# 古籍语料库（17G）；仅保留说明与来源清单
+msq_auto/data/corpus/*
+!msq_auto/data/corpus/README.md
+!msq_auto/data/corpus/registry.json
+
+# 平台运行产出 / 日志 / 断点状态（候选页、截图、报告，均可重跑生成）
+msq_auto/产出/
+msq_auto/日志/
+msq_auto/状态/
+状态/
+
+# ===== 其他生成目录 =====
+# out/ 为历史实验输出（81M）
+out/
+
+# work/ 为临时缓存与一次性脚本：只保留顶层 .py，其余产物全部忽略
+work/*
+!work/*.py
+
+# 培训资料里的聊天附件（图片/视频，约 300M）；已提取的 md/txt 仍保留
+培训资料/聊天记录中的文件/
+
+# ===== 大体积二进制素材与模型权重 =====
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.zip
+*.7z
+*.rar
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# ===== Python 缓存与虚拟环境 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+node_modules/
+
+# ===== 日志与临时备份 =====
+*.log
+*.tmp
+*.bak
+*.old
+
+# ===== 凭据与本地私有配置 =====
+# config.json 含明文 username/password；脱敏模板见 config.example.json
+msq_auto/config.json
+msq_auto/.msq_token.json
+网站和账密.txt
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/

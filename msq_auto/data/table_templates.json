@@ -1,0 +1,26 @@
+{
+  "6": {
+    "mode": "hybrid",
+    "min_ratio": 0.25,
+    "expected_rows": 16,
+    "expected_cols": 3,
+    "domain": "history",
+    "note": "祠堂陈设图：标题/图表标签/底部正文"
+  },
+  "9": {
+    "mode": "gridless",
+    "min_ratio": 0.25,
+    "expected_rows": 21,
+    "expected_cols": 8,
+    "domain": "history",
+    "note": "春秋二十国年表：按字框中心聚类行/列"
+  },
+  "15": {
+    "mode": "gridless",
+    "min_ratio": 0.25,
+    "expected_rows": 13,
+    "expected_cols": 15,
+    "domain": "history",
+    "note": "密集年表页：无完整栏线，用行列聚类"
+  }
+}

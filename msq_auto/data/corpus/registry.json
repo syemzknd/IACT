@@ -1,0 +1,25 @@
+{
+  "kanripo": {
+    "root": "msq_auto/data/corpus/kanripo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://github.com/kanripo",
+    "texts": {
+      "KR2a0007": "前漢書",
+      "KR3e0028": "證類本草",
+      "KR3e0079": "本草綱目",
+      "KR4c0062": "箋註評點李長吉歌詩"
+    }
+  },
+  "index": {
+    "path": "msq_auto/data/corpus/index.db",
+    "builder": "msq_auto/corpus_index.py",
+    "fts": "SQLite FTS5 trigram",
+    "note": "可随时增量重建；reference_sources 优先走索引"
+  },
+  "daizhige": {
+    "root": "msq_auto/data/corpus/daizhige",
+    "license": "public-domain (古籍原文)",
+    "source": "https://github.com/daizhige-org/daizhigev20",
+    "note": "data 分支，约 2GB；整理文本版权自行核对"
+  }
+}

@@ -1,0 +1,89 @@
+# 古籍图片识别程序默认配置
+# 识别：本地开源 OCR（RapidOCR，CPU，免费），不调用任何云端视觉 API
+# 校验/翻译：仅 DeepSeek API（可选），密钥读 DEEPSEEK_API_KEY
+
+ocr:
+  engine: ensemble     # ensemble=BiMai+3B 双模型 | bimai=仅专用 | openai=本地 VLM | local=传统 OCR
+  engines: [rapidocr]  # 本地快速引擎，可留作补充视角
+  variants: [orig, enh, bin]   # 仅 engine=local 时使用
+  passes: 1
+  views: [columns]     # bimai 固定逐列；openai 模式可用 page/halves/columns
+  max_workers: 1       # CPU 串行，避免多请求抢内存
+  bimai_long_side: 2000   # 列图 Lanczos 高清缩放目标
+  bimai_prompt: ""        # 空=官方提示词
+  second_base_url: http://127.0.0.1:11434/v1   # ensemble 第二模型（3B）
+  second_model: qwen2.5vl:3b
+  # 本地视觉模型（OpenAI 兼容端点，llama-server）
+  base_url: http://127.0.0.1:8800/v1
+  model: bimai
+  temperature: 0.0
+  max_tokens: 220      # BiMai 官方推荐值
+  timeout: 600
+
+consensus:
+  min_votes: 2         # 至少几个视角支持才直接采纳
+
+verify:
+  enabled: true
+  engine: deepseek     # deepseek=文本裁决（仅校验，不改图）；lm=本地语言模型；openai=本地VLM；none=关闭
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  window: 2            # 分歧字前后各取几个字作上下文
+  max_candidates: 4
+  timeout: 180
+  max_workers: 4
+  keep_crops: false
+  max_per_page: 40
+  confirm_passes: 1    # 文本裁决默认一次；两次换序会因分歧挡住有效修正
+
+langmodel:
+  cache: ../.tools/lm/classical_bigram.json.gz   # 文言 bigram，用于低概率字提名
+
+source:
+  dir: references      # 可选：原文目录；整本语料按滑窗匹配本页所在段落
+  auto_apply: false
+
+collate:
+  enabled: true        # 文本/参考原文提案 + 单字图像复核，证据不足则弃权
+  require_glyph: true  # 没在图上看到目标字就不改
+  text_proposals: true
+  max_edits: 12
+  reference_min_confidence: 0.8
+  confirm_passes: 2
+  lm_margin: 2.0
+
+correct:
+  enabled: false
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  temperature: 0.0
+  max_tokens: 4096
+  timeout: 240
+
+translate:
+  enabled: false
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  temperature: 0.0
+  max_tokens: 4096
+  timeout: 300
+  chunk_chars: 200
+  json_mode: true
+  faithfulness: true
+  glossary: ""        # 空=app 目录下 glossary.yaml
+  context_chars: 80
+
+preprocess:
+  upscale: 1.0        # CPU 本地 VLM 不建议放大，靠 max_side 控制输入尺寸
+  max_side: 1600      # 送模型前最长边上限；0=不限制
+  superres: false     # 识别前超分（需 opencv-contrib-python）
+  sr_algo: espcn      # espcn / fsrcnn / edsr
+  sr_model: ""        # 例：D:/project/ocr识别中国古籍/.tools/sr/ESPCN_x4.pb
+  sr_scale: 4
+  clahe: true
+  denoise: true
+  deskew: true
+
+layout:
+  mode: column
+  min_column_ratio: 0.35
